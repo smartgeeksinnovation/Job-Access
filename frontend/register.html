@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Job-Access</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --facebook-blue: #1877f2;
+            --facebook-hover: #166fe5;
+            --success-green: #42b883;
+            --success-hover: #369870;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-medium: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .register-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .register-header {
+            background: var(--facebook-blue);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .register-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .register-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+        
+        .register-body {
+            padding: 1.5rem;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            opacity: 1;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .step.active .step-number {
+            background: var(--facebook-blue);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .form-floating {
+            margin-bottom: 1rem;
+        }
+        
+        .form-floating > .form-control {
+            height: 3.5rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        .form-floating > .form-control:focus {
+            border-color: var(--facebook-blue);
+            box-shadow: 0 0 0 0.2rem rgba(24, 119, 242, 0.25);
+        }
+        
+        .form-floating > label {
+            font-weight: 500;
+            color: #6c757d;
+        }
+        
+        .account-types {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .account-type-card {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .account-type-card:hover {
+            border-color: var(--facebook-blue);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .account-type-card.selected {
+            border-color: var(--facebook-blue);
+            background: rgba(24, 119, 242, 0.05);
+        }
+        
+        .account-type-icon {
+            font-size: 2rem;
+            color: var(--facebook-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .account-type-card h6 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .account-type-card p {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin: 0;
+        }
+        
+        .btn-facebook {
+            background: var(--facebook-blue);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .btn-facebook:hover {
+            background: var(--facebook-hover);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .btn-success-custom {
+            background: var(--success-green);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .btn-success-custom:hover {
+            background: var(--success-hover);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+        
+        .password-strength .progress {
+            height: 4px;
+            border-radius: 2px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            z-index: 5;
+        }
+        
+        .password-field {
+            position: relative;
+        }
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .signup-link a {
+            color: var(--facebook-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .signup-link a:hover {
+            color: var(--facebook-hover);
+            text-decoration: underline;
+        }
+        
+        .step-content.d-none {
+            display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+            .register-container {
+                margin: 1rem;
+                border-radius: 12px;
+                max-height: 95vh;
+            }
+            
+            .register-header {
+                padding: 1rem;
+            }
+            
+            .register-body {
+                padding: 1rem;
+            }
+            
+            .progress-steps {
+                gap: 0.5rem;
+            }
+            
+            .step-number {
+                width: 25px;
+                height: 25px;
+                font-size: 0.7rem;
+            }
+            
+            .step-label {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+        <div class="register-container">
+            <div class="register-header">
+                <h1>Job-Access</h1>
+                <p>Créez votre compte professionnel</p>
+            </div>
+            
+            <div class="register-body">
+
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Informations</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Type de compte</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Vérification</div>
+                    </div>
+                </div>
+
+                <!-- Alert Messages -->
+                <div id="alert-container"></div>
+
+                <!-- Step 1: Basic Information -->
+                <form id="registerForm" class="step-content" data-step="1">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="prenom" name="prenom" placeholder="Prénom" required>
+                                <label for="prenom"><i class="fas fa-user me-2"></i>Prénom *</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="nom" name="nom" placeholder="Nom" required>
+                                <label for="nom"><i class="fas fa-user me-2"></i>Nom *</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="nom@exemple.com" required>
+                        <label for="email"><i class="fas fa-envelope me-2"></i>Adresse email *</label>
+                    </div>
+
+                    <div class="form-floating">
+                        <input type="tel" class="form-control" id="telephone" name="telephone" placeholder="6XXXXXXXX" required>
+                        <label for="telephone"><i class="fas fa-phone me-2"></i>Téléphone (+237) *</label>
+                    </div>
+
+                    <div class="form-floating password-field">
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Mot de passe" required>
+                        <label for="password"><i class="fas fa-lock me-2"></i>Mot de passe *</label>
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('password', this)" title="Afficher/masquer le mot de passe" aria-label="Afficher ou masquer le mot de passe">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="password-strength">
+                        <div class="progress">
+                            <div class="progress-bar" id="passwordStrength"></div>
+                        </div>
+                        <small class="text-muted" id="passwordStrengthText">Force du mot de passe</small>
+                    </div>
+
+                    <div class="form-floating password-field">
+                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirmer" required>
+                        <label for="confirmPassword"><i class="fas fa-lock me-2"></i>Confirmer le mot de passe *</label>
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('confirmPassword', this)" title="Afficher/masquer la confirmation" aria-label="Afficher ou masquer la confirmation du mot de passe">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-facebook w-100" id="nextStep1">
+                        Suivant <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </form>
+
+                    <!-- Step 2: Account Type -->
+                    <div class="step-content d-none" data-step="2">
+                        <h5 class="mb-4 text-center">Choisissez votre type de compte</h5>
+                        
+                        <div class="account-types">
+                            <div class="account-type-card" data-type="chercheur_emploi">
+                                <div class="account-type-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <h6>Chercheur d'emploi</h6>
+                                <p class="text-muted">Je recherche un emploi salarié</p>
+                            </div>
+                            
+                            <div class="account-type-card" data-type="freelance">
+                                <div class="account-type-icon">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <h6>Freelance</h6>
+                                <p class="text-muted">Je propose mes services en freelance</p>
+                            </div>
+                            
+                            <div class="account-type-card" data-type="entreprise">
+                                <div class="account-type-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <h6>Entreprise</h6>
+                                <p class="text-muted">Je recrute des talents</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary" id="prevStep2">
+                                <i class="fas fa-arrow-left me-2"></i>Précédent
+                            </button>
+                            <button type="button" class="btn btn-facebook flex-fill" id="nextStep2" disabled>
+                                Suivant <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Terms and Submit -->
+                    <div class="step-content d-none" data-step="3">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                            <h5>Finaliser votre inscription</h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="acceptTerms" required>
+                                <label class="form-check-label" for="acceptTerms">
+                                    J'accepte les <a href="#" class="text-decoration-none">conditions d'utilisation</a> 
+                                    et la <a href="#" class="text-decoration-none">politique de confidentialité</a>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="acceptNewsletter">
+                                <label class="form-check-label" for="acceptNewsletter">
+                                    Je souhaite recevoir les actualités et offres par email
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary" id="prevStep3">
+                                <i class="fas fa-arrow-left me-2"></i>Précédent
+                            </button>
+                            <button type="submit" class="btn btn-success-custom flex-fill" id="submitRegister">
+                                <i class="fas fa-user-plus me-2"></i>Créer mon compte
+                            </button>
+                        </div>
+                    </div>
+
+                <div class="signup-link">
+                    <p class="mb-0">
+                        Déjà un compte ? 
+                        <a href="login.html">Se connecter</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay d-none">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Chargement...</span>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <script>
+    // Fonction pour toggle password visibility
+    function togglePasswordVisibility(inputId, button) {
+        const input = document.getElementById(inputId);
+        const icon = button.querySelector('i');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+    
+    // Validation confirmation mot de passe
+    function validatePasswordMatch() {
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        
+        if (password && confirmPassword) {
+            console.log('Password:', password.value);
+            console.log('Confirm Password:', confirmPassword.value);
+            
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity('Les mots de passe ne correspondent pas');
+                confirmPassword.classList.add('is-invalid');
+                confirmPassword.classList.remove('is-valid');
+                
+                // Afficher le message d'erreur visuellement
+                let errorDiv = confirmPassword.parentNode.querySelector('.invalid-feedback');
+                if (!errorDiv) {
+                    errorDiv = document.createElement('div');
+                    errorDiv.className = 'invalid-feedback';
+                    confirmPassword.parentNode.appendChild(errorDiv);
+                }
+                errorDiv.textContent = 'Les mots de passe ne correspondent pas';
+                errorDiv.style.display = 'block';
+                return false;
+            } else {
+                confirmPassword.setCustomValidity('');
+                confirmPassword.classList.remove('is-invalid');
+                confirmPassword.classList.add('is-valid');
+                
+                // Masquer le message d'erreur
+                let errorDiv = confirmPassword.parentNode.querySelector('.invalid-feedback');
+                if (errorDiv) {
+                    errorDiv.style.display = 'none';
+                }
+                return true;
+            }
+        }
+        return true;
+    }
+    
+    // Override la validation du formulaire pour empêcher les conflits
+    function validateFormStep() {
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        
+        // Si on est sur l'étape avec les mots de passe
+        if (password && confirmPassword && password.closest('.step-content:not(.d-none)')) {
+            return validatePasswordMatch();
+        }
+        return true;
+    }
+    
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        const confirmPassword = document.getElementById('confirmPassword');
+        if (confirmPassword) {
+            confirmPassword.addEventListener('input', validatePasswordMatch);
+            confirmPassword.addEventListener('keyup', validatePasswordMatch);
+            confirmPassword.addEventListener('blur', validatePasswordMatch);
+        }
+        
+        const password = document.getElementById('password');
+        if (password) {
+            password.addEventListener('input', validatePasswordMatch);
+            password.addEventListener('keyup', validatePasswordMatch);
+        }
+    });
+    </script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

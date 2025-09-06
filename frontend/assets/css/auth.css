@@ -1,0 +1,556 @@
+/*
+===============================================
+JOB-ACCESS - STYLES AUTHENTIFICATION
+Smart-Geeks-Innovation 2025
+Styles CSS pour les pages d'authentification
+===============================================
+*/
+
+/* Variables spécifiques à l'auth */
+:root {
+    --facebook-blue: #1877f2;
+    --facebook-hover: #166fe5;
+    --success-green: #42b883;
+    --success-hover: #369870;
+    --amazon-orange: #ff9900;
+    --amazon-dark: #232f3e;
+    --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-medium: 0 4px 20px rgba(0,0,0,0.15);
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --transition: all 0.2s ease;
+    --auth-primary: #0d6efd;
+    --auth-secondary: #6c757d;
+    --auth-success: #198754;
+    --auth-warning: #ffc107;
+    --auth-danger: #dc3545;
+    --auth-light: #f8f9fa;
+    --auth-dark: #212529;
+    --auth-white: #ffffff;
+    --auth-gradient: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+}
+
+/* Body pour les pages d'auth */
+.auth-body {
+    background: var(--auth-gradient);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Container du formulaire */
+.auth-header {
+    background: var(--facebook-blue);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.auth-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.auth-header p {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.9;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.auth-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow-medium);
+    overflow: hidden;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.auth-form-container {
+    background: var(--auth-white);
+    padding: 3rem;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    max-width: 500px;
+    width: 100%;
+    margin: 2rem auto;
+}
+
+/* Background côté droit */
+.auth-bg {
+    background: var(--auth-gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+    opacity: 0.3;
+}
+
+/* Formulaire d'authentification */
+.form-floating {
+    margin-bottom: 1rem;
+}
+
+.form-floating > .form-control {
+    height: 3.5rem;
+    border: 2px solid #e9ecef;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-floating > .form-control:focus {
+    border-color: var(--facebook-blue);
+    box-shadow: 0 0 0 0.2rem rgba(24, 119, 242, 0.25);
+}
+
+.form-floating > label {
+    font-weight: 500;
+    color: #6c757d;
+}
+
+.auth-form .form-control,
+.auth-form .form-select {
+    padding: 0.75rem 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.auth-form .form-control:focus,
+.auth-form .form-select:focus {
+    border-color: var(--auth-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.auth-form .input-group-text {
+    background: var(--auth-light);
+    border: 1px solid #dee2e6;
+    color: var(--auth-secondary);
+}
+
+/* Progress Steps pour l'inscription */
+.progress-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.step.active {
+    opacity: 1;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.step.active .step-number {
+    background: var(--facebook-blue);
+    color: white;
+}
+
+.step-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Account Type Cards */
+.account-types {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.account-type-card {
+    border: 2px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.account-type-card:hover {
+    border-color: var(--auth-primary);
+    background: rgba(13, 110, 253, 0.05);
+}
+
+.account-type-card.selected {
+    border-color: var(--auth-primary);
+    background: rgba(13, 110, 253, 0.1);
+}
+
+.account-type-icon {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(13, 110, 253, 0.1);
+    color: var(--auth-primary);
+}
+
+.account-type-icon i {
+    font-size: 1.5rem;
+}
+
+.account-type-card h6 {
+    margin-bottom: 0.5rem;
+    color: var(--auth-dark);
+}
+
+.account-type-card p {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+/* Password Strength */
+.password-strength .progress {
+    height: 4px;
+    background: #dee2e6;
+}
+
+.password-strength .progress-bar {
+    transition: all 0.3s ease;
+}
+
+.password-strength.weak .progress-bar {
+    background: var(--auth-danger);
+    width: 25%;
+}
+
+.password-strength.fair .progress-bar {
+    background: var(--auth-warning);
+    width: 50%;
+}
+
+.password-strength.good .progress-bar {
+    background: var(--auth-success);
+    width: 75%;
+}
+
+.password-strength.strong .progress-bar {
+    background: var(--auth-success);
+    width: 100%;
+}
+
+/* Features List */
+.features-list {
+    text-align: left;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.feature-item i {
+    margin-right: 0.75rem;
+    color: var(--auth-warning);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Alert Messages */
+.alert {
+    border-radius: 0.5rem;
+    border: none;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-success {
+    background: rgba(25, 135, 84, 0.1);
+    color: var(--auth-success);
+    border-left: 4px solid var(--auth-success);
+}
+
+.alert-danger {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--auth-danger);
+    border-left: 4px solid var(--auth-danger);
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.1);
+    color: #856404;
+    border-left: 4px solid var(--auth-warning);
+}
+
+.alert-info {
+    background: rgba(13, 202, 240, 0.1);
+    color: #055160;
+    border-left: 4px solid #0dcaf0;
+}
+
+/* Form Validation */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--auth-danger);
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--auth-success);
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+.invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--auth-danger);
+}
+
+.valid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--auth-success);
+}
+
+/* Toggle Password */
+.input-group .btn {
+    border-left: none;
+}
+
+.input-group .form-control:focus + .btn {
+    border-color: var(--auth-primary);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.password-field {
+    position: relative;
+}
+
+/* Social Login Buttons */
+.btn-facebook {
+    background: var(--facebook-blue);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-light);
+}
+
+.btn-facebook:hover {
+    background: var(--facebook-hover);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-success-custom {
+    background: var(--success-green);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-light);
+}
+
+.btn-success-custom:hover {
+    background: var(--success-hover);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Modal Customizations */
+.modal-content {
+    border-radius: 0.75rem;
+    border: none;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+}
+
+.modal-header {
+    border-bottom: 1px solid #dee2e6;
+    padding: 1.5rem;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid #dee2e6;
+    padding: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .auth-form-container {
+        padding: 2rem;
+        margin: 1rem;
+        border-radius: 0.75rem;
+    }
+    
+    .progress-steps {
+        margin-bottom: 1.5rem;
+    }
+    
+    .step-label {
+        font-size: 0.625rem;
+    }
+    
+    .account-type-card {
+        padding: 1rem;
+    }
+    
+    .account-type-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    
+    .account-type-icon i {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .auth-form-container {
+        padding: 1.5rem;
+        margin: 0.5rem;
+    }
+    
+    .progress-steps::before {
+        left: 1.5rem;
+        right: 1.5rem;
+    }
+    
+    .step-number {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Animations */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.step-content {
+    animation: slideInRight 0.3s ease-out;
+}
+
+.step-content[data-step="1"] {
+    animation: slideInLeft 0.3s ease-out;
+}
+
+/* Focus States */
+.form-control:focus,
+.form-select:focus,
+.btn:focus {
+    outline: none;
+}
+
+/* Custom Checkbox */
+.form-check-input:checked {
+    background-color: var(--auth-primary);
+    border-color: var(--auth-primary);
+}
+
+.form-check-input:focus {
+    border-color: var(--auth-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Link Styles */
+.auth-form a {
+    color: var(--auth-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-form a:hover {
+    color: #0a58ca;
+    text-decoration: underline;
+}

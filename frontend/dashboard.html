@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - Job-Access</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <img src="assets/images/job_access.jpeg" alt="Logo Job-Access">
+                Job-Access
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-1"></i>Tableau de bord
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">
+                            <i class="fas fa-user me-1"></i>Profil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="messagesLink">
+                            <i class="fas fa-envelope me-1"></i>Messages
+                            <span class="badge bg-danger ms-1" id="messagesBadge">0</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge bg-danger" id="notificationsBadge">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end notifications-dropdown">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <div id="notificationsList">
+                                <li><span class="dropdown-item-text text-muted">Aucune notification</span></li>
+                            </div>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-center" href="#" id="markAllRead">Tout marquer comme lu</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <img src="assets/images/default-avatar.png" alt="Avatar" class="rounded-circle me-1" width="24" height="24" id="userAvatar">
+                            <span id="userName">Utilisateur</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Mon Profil</a></li>
+                            <li><a class="dropdown-item" href="#" id="premiumLink"><i class="fas fa-crown me-2"></i>Premium</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Déconnexion</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-5 pt-3">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-md-4">
+                <div class="sidebar">
+                    <div class="user-card mb-4">
+                        <div class="text-center">
+                            <img src="assets/images/default-avatar.png" alt="Avatar" class="rounded-circle mb-2" width="80" height="80" id="sidebarAvatar">
+                            <h6 class="mb-1" id="sidebarUserName">Utilisateur</h6>
+                            <small class="text-muted" id="sidebarUserType">Chercheur d'emploi</small>
+                            <div class="premium-badge d-none" id="premiumBadge">
+                                <i class="fas fa-crown text-warning"></i> Premium
+                            </div>
+                        </div>
+                        <div class="user-stats mt-3">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <strong id="profileViews">0</strong>
+                                    <small class="d-block text-muted">Vues</small>
+                                </div>
+                                <div class="col-4">
+                                    <strong id="connectionsCount">0</strong>
+                                    <small class="d-block text-muted">Connexions</small>
+                                </div>
+                                <div class="col-4">
+                                    <strong id="postsCount">0</strong>
+                                    <small class="d-block text-muted">Posts</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">Actions rapides</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#newPostModal">
+                                    <i class="fas fa-plus me-2"></i>Nouvelle publication
+                                </button>
+                                <button class="btn btn-outline-primary btn-sm" id="updateProfileBtn">
+                                    <i class="fas fa-edit me-2"></i>Modifier profil
+                                </button>
+                                <button class="btn btn-outline-success btn-sm" id="searchJobsBtn">
+                                    <i class="fas fa-search me-2"></i>Rechercher emplois
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Premium Upgrade -->
+                    <div class="card premium-card d-none" id="premiumUpgrade">
+                        <div class="card-body text-center">
+                            <i class="fas fa-crown fa-2x text-warning mb-2"></i>
+                            <h6>Passez au Premium</h6>
+                            <p class="small text-muted">Débloquez toutes les fonctionnalités</p>
+                            <button class="btn btn-warning btn-sm">Découvrir Premium</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard -->
+            <div class="col-lg-6 col-md-8">
+                <!-- Welcome Message -->
+                <div class="welcome-card mb-4">
+                    <h4 class="mb-2">Bonjour <span id="welcomeUserName">Utilisateur</span> ! 👋</h4>
+                    <p class="text-muted mb-0">Voici un aperçu de votre activité récente.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h5 id="dashboardViews">0</h5>
+                                <small>Vues profil</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h5 id="dashboardApplications">0</h5>
+                                <small>Candidatures</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-info">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h5 id="dashboardMessages">0</h5>
+                                <small>Messages</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h5 id="dashboardConnections">0</h5>
+                                <small>Connexions</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Chart -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">Activité des 7 derniers jours</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="activityChart" height="100"></canvas>
+                    </div>
+                </div>
+
+                <!-- Feed -->
+                <div class="feed-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Fil d'actualité</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="feedContainer">
+                                <div class="text-center p-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Chargement...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <!-- Suggestions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">Suggestions de connexions</h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="suggestionsContainer">
+                            <div class="text-center text-muted">
+                                <i class="fas fa-spinner fa-spin"></i> Chargement...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Jobs -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">Emplois recommandés</h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="jobsContainer">
+                            <div class="text-center text-muted">
+                                <i class="fas fa-spinner fa-spin"></i> Chargement...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending Topics -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Tendances</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="trending-topics">
+                            <div class="trending-item">
+                                <span class="trending-tag">#EmploiCameroun</span>
+                                <small class="text-muted">245 publications</small>
+                            </div>
+                            <div class="trending-item">
+                                <span class="trending-tag">#TechJobs</span>
+                                <small class="text-muted">189 publications</small>
+                            </div>
+                            <div class="trending-item">
+                                <span class="trending-tag">#Freelance</span>
+                                <small class="text-muted">156 publications</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Post Modal -->
+    <div class="modal fade" id="newPostModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nouvelle publication</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="newPostForm">
+                        <div class="mb-3">
+                            <textarea class="form-control" id="postContent" rows="4" 
+                                      placeholder="Que voulez-vous partager ?" required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="postType" class="form-label">Type de publication</label>
+                            <select class="form-select" id="postType">
+                                <option value="general">Général</option>
+                                <option value="job_offer">Offre d'emploi</option>
+                                <option value="job_search">Recherche d'emploi</option>
+                                <option value="freelance">Freelance</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="postVisibility" class="form-label">Visibilité</label>
+                            <select class="form-select" id="postVisibility">
+                                <option value="public">Public</option>
+                                <option value="connections">Mes connexions</option>
+                                <option value="private">Privé</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="postAttachments" class="form-label">Pièces jointes</label>
+                            <input type="file" class="form-control" id="postAttachments" multiple 
+                                   accept="image/*,application/pdf,.doc,.docx">
+                            <div class="form-text">Images, PDF, documents Word acceptés (max 10MB)</div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="newPostForm" class="btn btn-primary">
+                        <i class="fas fa-share me-2"></i>Publier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

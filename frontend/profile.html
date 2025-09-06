@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - Job-Access</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/profile.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <img src="assets/images/job_access.jpeg" alt="Logo Job-Access">
+                Job-Access
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-1"></i>Tableau de bord
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="profile.html">
+                            <i class="fas fa-user me-1"></i>Profil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="messagesLink">
+                            <i class="fas fa-envelope me-1"></i>Messages
+                            <span class="badge bg-danger ms-1" id="messagesBadge">0</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <img src="assets/images/default-avatar.png" alt="Avatar" class="rounded-circle me-1" width="24" height="24" id="userAvatar">
+                            <span id="userName">Utilisateur</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Mon Profil</a></li>
+                            <li><a class="dropdown-item" href="#" id="premiumLink"><i class="fas fa-crown me-2"></i>Premium</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Déconnexion</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-5 pt-3">
+        <div class="row">
+            <!-- Profile Header -->
+            <div class="col-12">
+                <div class="profile-header">
+                    <div class="profile-cover">
+                        <button class="btn btn-outline-light btn-sm cover-edit-btn" id="editCoverBtn">
+                            <i class="fas fa-camera me-1"></i>Modifier la couverture
+                        </button>
+                    </div>
+                    
+                    <div class="container">
+                        <div class="profile-info">
+                            <div class="avatar-container">
+                                <img src="assets/images/default-avatar.png" alt="Avatar" class="profile-avatar" id="profileAvatar">
+                                <button class="btn btn-primary btn-sm avatar-edit-btn" id="editAvatarBtn">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="profile-details">
+                                <h2 class="profile-name" id="profileName">Nom Utilisateur</h2>
+                                <p class="profile-title" id="profileTitle">Titre professionnel</p>
+                                <p class="profile-location">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    <span id="profileLocation">Douala, Cameroun</span>
+                                </p>
+                                
+                                <div class="profile-stats">
+                                    <div class="stat-item">
+                                        <strong id="profileViewsCount">0</strong>
+                                        <small>Vues du profil</small>
+                                    </div>
+                                    <div class="stat-item">
+                                        <strong id="connectionsCount">0</strong>
+                                        <small>Connexions</small>
+                                    </div>
+                                    <div class="stat-item">
+                                        <strong id="postsCount">0</strong>
+                                        <small>Publications</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-actions">
+                                <button class="btn btn-primary" id="editProfileBtn">
+                                    <i class="fas fa-edit me-2"></i>Modifier le profil
+                                </button>
+                                <button class="btn btn-outline-primary" id="shareProfileBtn">
+                                    <i class="fas fa-share me-2"></i>Partager
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="container mt-4">
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-8">
+                    <!-- Profile Tabs -->
+                    <ul class="nav nav-tabs profile-tabs mb-4" id="profileTabs">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#about-tab">
+                                <i class="fas fa-user me-2"></i>À propos
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#experience-tab">
+                                <i class="fas fa-briefcase me-2"></i>Expériences
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#skills-tab">
+                                <i class="fas fa-cogs me-2"></i>Compétences
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#portfolio-tab">
+                                <i class="fas fa-folder me-2"></i>Portfolio
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- About Tab -->
+                        <div class="tab-pane fade show active" id="about-tab">
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h5>À propos de moi</h5>
+                                    <button class="btn btn-outline-primary btn-sm" id="editAboutBtn">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                                <div class="section-content">
+                                    <p id="aboutContent" class="text-muted">
+                                        Ajoutez une description de votre profil professionnel...
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h5>Informations de contact</h5>
+                                    <button class="btn btn-outline-primary btn-sm" id="editContactBtn">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                                <div class="section-content">
+                                    <div class="contact-info">
+                                        <div class="contact-item">
+                                            <i class="fas fa-envelope text-primary me-2"></i>
+                                            <span id="contactEmail">email@exemple.com</span>
+                                        </div>
+                                        <div class="contact-item">
+                                            <i class="fas fa-phone text-primary me-2"></i>
+                                            <span id="contactPhone">+237 6XX XXX XXX</span>
+                                        </div>
+                                        <div class="contact-item">
+                                            <i class="fas fa-globe text-primary me-2"></i>
+                                            <span id="contactWebsite">www.monsite.com</span>
+                                        </div>
+                                        <div class="contact-item">
+                                            <i class="fab fa-linkedin text-primary me-2"></i>
+                                            <span id="contactLinkedin">linkedin.com/in/profil</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience Tab -->
+                        <div class="tab-pane fade" id="experience-tab">
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h5>Expériences professionnelles</h5>
+                                    <button class="btn btn-primary btn-sm" id="addExperienceBtn">
+                                        <i class="fas fa-plus me-2"></i>Ajouter
+                                    </button>
+                                </div>
+                                <div class="section-content" id="experiencesList">
+                                    <div class="text-center text-muted py-4">
+                                        <i class="fas fa-briefcase fa-2x mb-2"></i>
+                                        <p>Aucune expérience ajoutée</p>
+                                        <button class="btn btn-outline-primary" id="addFirstExperience">
+                                            Ajouter votre première expérience
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills Tab -->
+                        <div class="tab-pane fade" id="skills-tab">
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h5>Compétences</h5>
+                                    <button class="btn btn-primary btn-sm" id="addSkillBtn">
+                                        <i class="fas fa-plus me-2"></i>Ajouter
+                                    </button>
+                                </div>
+                                <div class="section-content" id="skillsList">
+                                    <div class="text-center text-muted py-4">
+                                        <i class="fas fa-cogs fa-2x mb-2"></i>
+                                        <p>Aucune compétence ajoutée</p>
+                                        <button class="btn btn-outline-primary" id="addFirstSkill">
+                                            Ajouter vos compétences
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Portfolio Tab -->
+                        <div class="tab-pane fade" id="portfolio-tab">
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h5>Portfolio</h5>
+                                    <button class="btn btn-primary btn-sm" id="addPortfolioBtn">
+                                        <i class="fas fa-plus me-2"></i>Ajouter
+                                    </button>
+                                </div>
+                                <div class="section-content" id="portfolioList">
+                                    <div class="text-center text-muted py-4">
+                                        <i class="fas fa-folder fa-2x mb-2"></i>
+                                        <p>Aucun projet dans votre portfolio</p>
+                                        <button class="btn btn-outline-primary" id="addFirstPortfolio">
+                                            Ajouter votre premier projet
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-lg-4">
+                    <!-- Profile Completion -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">Complétude du profil</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="progress mb-2" style="height: 8px;">
+                                <div class="progress-bar" id="profileProgress" style="width: 30%"></div>
+                            </div>
+                            <small class="text-muted">
+                                <span id="profilePercentage">30</span>% complété
+                            </small>
+                            
+                            <div class="mt-3">
+                                <h6 class="small">Étapes suivantes :</h6>
+                                <ul class="list-unstyled small" id="profileTodos">
+                                    <li><i class="fas fa-circle text-muted me-2"></i>Ajouter une photo de profil</li>
+                                    <li><i class="fas fa-circle text-muted me-2"></i>Rédiger votre présentation</li>
+                                    <li><i class="fas fa-circle text-muted me-2"></i>Ajouter vos expériences</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">Actions rapides</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-primary btn-sm" id="downloadCVBtn">
+                                    <i class="fas fa-download me-2"></i>Télécharger CV
+                                </button>
+                                <button class="btn btn-outline-success btn-sm" id="shareProfileLinkBtn">
+                                    <i class="fas fa-link me-2"></i>Lien du profil
+                                </button>
+                                <button class="btn btn-outline-info btn-sm" id="profileAnalyticsBtn">
+                                    <i class="fas fa-chart-line me-2"></i>Statistiques
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Activité récente</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentActivity">
+                                <div class="text-center text-muted">
+                                    <i class="fas fa-history fa-2x mb-2"></i>
+                                    <p class="small">Aucune activité récente</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit About Modal -->
+    <div class="modal fade" id="editAboutModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier la présentation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editAboutForm">
+                        <div class="mb-3">
+                            <label for="aboutTextarea" class="form-label">Présentez-vous</label>
+                            <textarea class="form-control" id="aboutTextarea" rows="6" 
+                                      placeholder="Décrivez votre parcours, vos objectifs professionnels..."></textarea>
+                            <div class="form-text">
+                                <span id="aboutCharCount">0</span>/500 caractères
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="editAboutForm" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Experience Modal -->
+    <div class="modal fade" id="addExperienceModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajouter une expérience</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addExperienceForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="expCompany" class="form-label">Entreprise *</label>
+                                <input type="text" class="form-control" id="expCompany" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="expPosition" class="form-label">Poste *</label>
+                                <input type="text" class="form-control" id="expPosition" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="expStartDate" class="form-label">Date de début *</label>
+                                <input type="month" class="form-control" id="expStartDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="expEndDate" class="form-label">Date de fin</label>
+                                <input type="month" class="form-control" id="expEndDate">
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="expCurrent">
+                                    <label class="form-check-label" for="expCurrent">
+                                        Poste actuel
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="expLocation" class="form-label">Lieu</label>
+                            <input type="text" class="form-control" id="expLocation" placeholder="Ville, Pays">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="expDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="expDescription" rows="4" 
+                                      placeholder="Décrivez vos responsabilités et réalisations..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="addExperienceForm" class="btn btn-primary">Ajouter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Skill Modal -->
+    <div class="modal fade" id="addSkillModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajouter une compétence</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSkillForm">
+                        <div class="mb-3">
+                            <label for="skillName" class="form-label">Nom de la compétence *</label>
+                            <input type="text" class="form-control" id="skillName" required 
+                                   placeholder="Ex: JavaScript, Marketing Digital...">
+                            <div class="form-text">Commencez à taper pour voir les suggestions</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="skillLevel" class="form-label">Niveau *</label>
+                            <select class="form-select" id="skillLevel" required>
+                                <option value="">Sélectionnez un niveau</option>
+                                <option value="debutant">Débutant</option>
+                                <option value="intermediaire">Intermédiaire</option>
+                                <option value="avance">Avancé</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="skillExperience" class="form-label">Années d'expérience</label>
+                            <input type="number" class="form-control" id="skillExperience" min="0" max="50">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="skillCategory" class="form-label">Catégorie</label>
+                            <select class="form-select" id="skillCategory">
+                                <option value="">Sélectionnez une catégorie</option>
+                                <option value="technique">Technique</option>
+                                <option value="design">Design</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="gestion">Gestion</option>
+                                <option value="communication">Communication</option>
+                                <option value="langues">Langues</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="addSkillForm" class="btn btn-primary">Ajouter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Avatar Upload Modal -->
+    <div class="modal fade" id="avatarUploadModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier la photo de profil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="avatarUploadForm">
+                        <div class="text-center mb-3">
+                            <img src="assets/images/default-avatar.png" alt="Preview" class="rounded-circle mb-3" 
+                                 width="150" height="150" id="avatarPreview">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="avatarFile" class="form-label">Choisir une photo</label>
+                            <input type="file" class="form-control" id="avatarFile" accept="image/*" required>
+                            <div class="form-text">
+                                Formats acceptés: JPG, PNG, GIF. Taille max: 5MB
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="avatarUploadForm" class="btn btn-primary">
+                        <i class="fas fa-upload me-2"></i>Télécharger
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/profile.js"></script>
+</body>
+</html>
